@@ -1,0 +1,20 @@
+{
+  "rows": 100,
+  "unscorable": 5,
+  "models": {
+    "Last number": {
+      "correct": 18,
+      "wrong": 66,
+      "review": 11,
+      "coverage": 88.42,
+      "precision": 21.43
+    },
+    "Total anchor": {
+      "correct": 27,
+      "wrong": 7,
+      "review": 61,
+      "coverage": 35.79,
+      "precision": 79.41
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DocLens · Benchmark</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#162633;font:16px/1.5 system-ui,sans-serif;--ink:#215c50}
+main{max-width:1120px;margin:0 auto;padding:34px 5%}header,footer,.controls,.key{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #cad0d0;padding-bottom:15px}b,select,a{color:var(--ink)}header b{font-size:23px;letter-spacing:-.7px}
+h1{margin:26px 0 6px;font:normal clamp(30px,4.1vw,50px)/1.1 Georgia;letter-spacing:-1.4px}
+p,small,footer{color:#50606e}p{max-width:880px;margin:12px 0 20px}small,footer{font-size:13px}
+select{background:white;font:inherit;font-weight:600;padding:7px 10px;max-width:100%;border:1px solid #ccd2d3;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}article,section{background:white;border:1px solid #d9dcda;border-radius:12px;padding:20px}
+article strong{display:block;color:var(--ink);font-size:clamp(22px,3vw,34px);letter-spacing:-.9px;font-variant-numeric:tabular-nums}
+h2{font-size:17px;margin:0 0 14px}section{margin-bottom:16px}section p{font-size:14px;margin-bottom:0}
+.bar{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;gap:10px;margin:13px 0;font-size:14px}
+.track{background:#f2f4f4;height:17px;border-radius:3px;overflow:hidden}.track div{background:var(--ink);height:100%}
+.bar b{text-align:right}svg{width:100%;display:block}footer{margin-top:24px;font-size:12px}
+@media(max-width:640px){main{padding:20px 4%}.grid{grid-template-columns:1fr;gap:6px}article{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px}.bar{grid-template-columns:90px 1fr 68px;font-size:12px}section{padding:14px}header{gap:6px}}
+</style>
+<main><header><b>DocLens</b><small>CORD v2 · 100 receipt images</small></header>
+<h1>Which totals deserve a second look?</h1><p>Compare two extraction rules on actual receipt scans. An uncertain anchor sends the document to review. Precision counts only attempted answers.</p><div class="controls"><label for="filter">Extraction rule</label><select id="filter"></select></div>
+<div id="output" aria-live="polite"></div><footer><span>Prasanth S · Historical benchmark</span><a href="https://github.com/Prasanth-builds/doclens">Source and method</a></footer></main>
+<script>
+const d={"rows":100,"unscorable":5,"models":{"Last number":{"correct":18,"wrong":66,"review":11,"coverage":88.42,"precision":21.43},"Total anchor":{"correct":27,"wrong":7,"review":61,"coverage":35.79,"precision":79.41}}}, ctrl=document.getElementById('filter'), panel=document.getElementById('output');
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:3});
+function options(a){a.forEach((label,i)=>ctrl.add(new Option(label,i)))}
+function summary(a){return '<div class="grid">'+a.map(([k,v])=>'<article><small>'+k+'</small><strong>'+v+'</strong></article>').join('')+'</div>'}
+function bars(title,a,unit='',note=''){
+const max=Math.max(...a.map(x=>Math.abs(x[1])),.00001);
+return '<section><h2>'+title+'</h2>'+a.map(([k,v])=>'<div class="bar"><span>'+k+'</span><div class="track"><div style="width:'+Math.abs(v)*100/max+'%"></div></div><b>'+fmt(v)+unit+'</b></div>').join('')+'<p>'+note+'</p></section>'}
+const methods=Object.keys(d.models);options(methods);ctrl.selectedIndex=1;
+function render(i){const m=d.models[methods[i]];return summary([['Attempted precision',m.precision+'%'],['Coverage',m.coverage+'%'],['Excluded labels',d.unscorable]])+bars('Scorable receipts',[['Correct',m.correct],['Incorrect',m.wrong],['Manual review',m.review]],'','Numbers are normalised for thousands separators. Incorrect totals should never trigger automatic payments.')}
+ctrl.onchange=()=>panel.innerHTML=render(+ctrl.value);ctrl.onchange()
+</script></html>
