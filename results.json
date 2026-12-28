@@ -1,0 +1,47 @@
+{
+  "order": "47294",
+  "items": [
+    {
+      "sku": "7246",
+      "status": "Match",
+      "evidence": {
+        "Order": {
+          "quantity": 24,
+          "line": 5,
+          "source": "7246 24"
+        },
+        "Invoice": {
+          "quantity": 24,
+          "line": 5,
+          "source": "7246 24"
+        },
+        "Receipt": {
+          "quantity": 24,
+          "line": 5,
+          "source": "7246 24"
+        }
+      }
+    },
+    {
+      "sku": "8592",
+      "status": "Conflict",
+      "evidence": {
+        "Order": {
+          "quantity": 12,
+          "line": 6,
+          "source": "8592 12"
+        },
+        "Invoice": {
+          "quantity": 12,
+          "line": 6,
+          "source": "8592 12"
+        },
+        "Receipt": {
+          "quantity": 17,
+          "line": 6,
+          "source": "8592 17"
+        }
+      }
+    }
+  ]
+}
