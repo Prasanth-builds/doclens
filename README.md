@@ -61,4 +61,4 @@ The demo uses a constrained template and generated images. It has no general inv
 
 </details>
 
-AI-assisted portfolio project. Reported measurements are offline results on the specified data.
+Reported measurements are offline results on the specified data.
